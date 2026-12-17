@@ -1,187 +1,168 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#c8102e">
-<meta name="description" content="Calculadora de entrenamiento intermitente basada en VIFT para hockey.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b5122b">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>PF Hockey | Calculadora VIFT</title>
+<title>PF Hockey | Estudiantes</title>
 <style>
-:root{--red:#c8102e;--red-dark:#970b22;--ink:#171717;--muted:#666;--line:#e5e5e5;--bg:#f5f5f5;--card:#fff;--soft:#fff1f3}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:linear-gradient(120deg,var(--red-dark),var(--red));color:#fff;padding:22px max(18px,calc((100% - 1080px)/2));}
-.brand{display:flex;align-items:center;gap:13px}.crest{width:46px;height:54px;border:2px solid #fff;border-radius:9px 9px 16px 16px;display:grid;place-items:center;font-weight:900;font-size:18px;letter-spacing:-1px}
-h1{font-size:clamp(22px,4vw,30px);margin:0}.sub{opacity:.9;margin:4px 0 0;font-size:13px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.tab{border:1px solid #ffffff77;background:#ffffff18;color:white;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}.tab.active{background:white;color:var(--red-dark)}
-main{max-width:1080px;margin:22px auto;padding:0 16px 48px}.panel{display:none}.panel.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 8px #00000008}.wide{grid-column:1/-1}
-h2{font-size:19px;margin:0 0 14px}h3{font-size:15px;margin:18px 0 10px}
-label{display:block;font-size:12px;font-weight:750;color:#444;margin:0 0 6px}
-input,select{width:100%;border:1px solid #d5d5d5;border-radius:10px;padding:11px 12px;font-size:15px;background:white;color:var(--ink)}
-input:focus,select:focus{outline:2px solid #c8102e33;border-color:var(--red)}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{min-width:0}
-.choices{display:flex;gap:7px;flex-wrap:wrap}.choice{border:1px solid #ddd;background:white;padding:8px 11px;border-radius:9px;cursor:pointer;font-weight:700;font-size:13px}.choice.selected{background:var(--soft);border-color:var(--red);color:var(--red-dark)}
-.metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#f7f7f7;border-radius:12px;padding:13px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:23px;display:block;margin-top:4px}.metric.primary{background:var(--soft);border:1px solid #f1c3cc}
-button.primary{background:var(--red);color:white;border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer}button.primary:hover{background:var(--red-dark)}
-button.secondary{background:white;border:1px solid #ccc;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}
-button.danger{color:#a00;border-color:#e5b5b5}
-.note{font-size:12px;color:var(--muted);line-height:1.5}.warn{background:#fff8e8;border:1px solid #f1dfad;padding:12px;border-radius:11px;font-size:12px;line-height:1.5;margin-top:12px}
-.result-line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.result-line:last-child{border:0}
-table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:white}th{background:#f7f7f7;color:#444}
-.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:end;margin-bottom:14px}.toolbar .field{min-width:150px;flex:1}
-.player-row{display:grid;grid-template-columns:1.5fr .7fr auto;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.empty{color:var(--muted);font-size:13px;padding:14px 0}.hidden{display:none!important}
-footer{max-width:1080px;margin:auto;padding:0 16px 28px;color:#777;font-size:11px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.fields{grid-template-columns:1fr 1fr}.player-row{grid-template-columns:1fr .65fr auto}.metric strong{font-size:20px}header{padding:18px 16px}}
+:root{--red:#b5122b;--dark:#171717;--muted:#6b7280;--line:#e5e7eb;--bg:#f5f6f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--dark);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#a50e27,#d21d38);color:white;padding:22px max(18px,calc((100% - 1050px)/2))}
+header h1{margin:0;font-size:25px}header p{margin:4px 0 0;opacity:.9}
+main{max-width:1050px;margin:18px auto;padding:0 14px 40px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button,.tab{border:0;border-radius:10px;padding:10px 14px;font-weight:650;cursor:pointer}
+.tab{background:white;color:#333;border:1px solid var(--line)}.tab.active,.primary{background:var(--red);color:white}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin:12px 0;box-shadow:0 2px 8px #00000008}
+h2{font-size:19px;margin:0 0 13px}h3{font-size:15px;margin:14px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:block;font-size:13px;color:#555;margin-bottom:5px}
+input,select{width:100%;padding:10px;border:1px solid #cfd3da;border-radius:9px;font:inherit;background:white}
+button.secondary{background:#f0f1f3;color:#222}button.danger{background:#fee2e2;color:#991b1b}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:600px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{background:#fafafa}
+.tablewrap{overflow:auto}.metric{background:#f8f8fa;border-radius:12px;padding:12px}.metric small{display:block;color:var(--muted)}.metric strong{font-size:22px}
+.note{color:var(--muted);font-size:12px}.hidden{display:none!important}.status{padding:10px;border-radius:10px;background:#fef3c7;color:#854d0e;margin:8px 0}
+.pill{display:inline-block;background:#fce7eb;color:#991b1b;padding:3px 8px;border-radius:99px;font-size:12px}
+footer{text-align:center;color:#777;font-size:12px;margin:25px}
+@media(max-width:600px){header{padding:18px}header h1{font-size:22px}.card{padding:14px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand"><div class="crest">EDLP</div><div><h1>Preparación Física · Hockey</h1><p class="sub">Calculadora de entrenamiento intermitente basada en VIFT</p></div></div>
-  <nav>
-    <button class="tab active" data-tab="calculator">Calculadora</button>
-    <button class="tab" data-tab="table">Tabla de distancias</button>
-    <button class="tab" data-tab="roster">Plantel y VIFT</button>
-  </nav>
-</header>
+<header><h1>PF Hockey | Estudiantes</h1><p>Preparación física · Calculadora VIFT · Seguimiento del plantel</p></header>
 <main>
-<section id="calculator" class="panel active">
+<nav>
+<button class="tab active" data-tab="calc">Calculadora</button>
+<button class="tab" data-tab="roster">Plantel</button>
+<button class="tab" data-tab="backup">Respaldo</button>
+</nav>
+
+<section id="calc" class="page">
+<div class="card">
+<h2>Calculadora de entrenamiento intermitente</h2>
 <div class="grid">
- <div class="card">
-  <h2>1. Datos y esfuerzo</h2>
-  <div class="fields">
-   <div class="field"><label for="vift">VIFT (km/h)</label><input id="vift" type="number" min="1" max="40" step=".1" value="18.5"></div>
-   <div class="field"><label for="intensity">Intensidad (% VIFT)</label><select id="intensity"><option>90</option><option>95</option><option selected>100</option><option>105</option><option>110</option><option>115</option><option>120</option></select></div>
-   <div class="field"><label for="duration">Duración del esfuerzo</label><select id="duration"><option>5</option><option>6</option><option>7</option><option selected>10</option><option>12</option><option>15</option><option>20</option><option>30</option></select></div>
-   <div class="field"><label for="mode">Modalidad</label><select id="mode"><option value="linear">Lineal</option><option value="pivot">Con pivoteos</option></select></div>
-   <div class="field hidden" id="pivotWrap"><label for="pivots">Cantidad de pivoteos</label><select id="pivots"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
-   <div class="field"><label for="decimals">Decimales</label><select id="decimals"><option>0</option><option selected>1</option><option>2</option></select></div>
-  </div>
-  <h3>2. Organización de la sesión</h3>
-  <div class="fields">
-   <div class="field"><label for="reps">Repeticiones por serie</label><input id="reps" type="number" min="1" step="1" value="10"></div>
-   <div class="field"><label for="sets">Cantidad de series</label><input id="sets" type="number" min="1" step="1" value="2"></div>
-   <div class="field"><label for="repRest">Pausa entre repeticiones (s)</label><input id="repRest" type="number" min="0" step="1" value="10"></div>
-   <div class="field"><label for="setRest">Pausa entre series (s)</label><input id="setRest" type="number" min="0" step="1" value="120"></div>
-  </div>
- </div>
- <div class="card">
-  <h2>3. Resultados</h2>
-  <div class="metric-grid">
-   <div class="metric"><small>Velocidad objetivo</small><strong id="speed">18.5 km/h</strong></div>
-   <div class="metric"><small>Distancia por repetición</small><strong id="distance">51.4 m</strong></div>
-   <div class="metric"><small>Volumen por serie</small><strong id="setVolume">514.0 m</strong></div>
-   <div class="metric primary"><small>Volumen total</small><strong id="totalVolume">1027.8 m</strong></div>
-  </div>
-  <div id="pivotResult" class="note hidden" style="margin-top:10px"></div>
-  <h3>Tiempo de sesión estimado</h3>
-  <div class="result-line"><span>Trabajo efectivo</span><b id="workTime">200 s</b></div>
-  <div class="result-line"><span>Pausas entre repeticiones</span><b id="repRestTotal">180 s</b></div>
-  <div class="result-line"><span>Pausas entre series</span><b id="setRestTotal">120 s</b></div>
-  <div class="result-line"><span>Tiempo total de pausas</span><b id="allRest">300 s</b></div>
-  <div class="metric primary" style="margin-top:12px"><small>Duración total estimada</small><strong id="totalTime">8 min 20 s</strong></div>
-  <p class="note">No se cuenta una pausa posterior a la última repetición. La duración es una estimación del bloque de trabajo.</p>
-  <button class="primary" id="copyResults">Copiar resultados</button>
- </div>
- <div class="card wide">
-  <h2>Referencia metodológica</h2>
-  <p class="note">Distancia teórica = (VIFT ÷ 3,6) × (intensidad ÷ 100) × duración. Los resultados representan una referencia de distancia lineal a la velocidad objetivo; no sustituyen la individualización del estímulo ni consideran por sí solos las demandas de aceleración, frenado y cambio de dirección.</p>
-  <div class="warn"><b>Atención:</b> intensidades mayores al 100% de VIFT son supramáximas respecto de ese valor. No deben interpretarse automáticamente como zonas aeróbicas ni utilizarse sin considerar duración, pausas, volumen y respuesta de las jugadoras.</div>
- </div>
+<div><label>Jugadora (opcional)</label><select id="athleteSelect"><option value="">Ingresar VIFT manualmente</option></select></div>
+<div><label>VIFT (km/h)</label><input id="vift" type="number" min="1" step="0.1" value="18"></div>
+<div><label>Intensidad (% VIFT)</label><select id="pct"><option>90</option><option>95</option><option selected>100</option><option>105</option><option>110</option><option>115</option><option>120</option></select></div>
+<div><label>Duración del esfuerzo (s)</label><select id="duration"><option>5</option><option>6</option><option>7</option><option selected>10</option><option>12</option><option>15</option><option>20</option><option>30</option></select></div>
+<div><label>Repeticiones por serie</label><input id="reps" type="number" min="1" step="1" value="10"></div>
+<div><label>Series</label><input id="sets" type="number" min="1" step="1" value="2"></div>
+<div><label>Pausa entre repeticiones (s)</label><input id="restRep" type="number" min="0" value="10"></div>
+<div><label>Pausa entre series (s)</label><input id="restSet" type="number" min="0" value="120"></div>
+<div><label>Modalidad</label><select id="mode"><option value="lineal">Lineal</option><option value="pivot">Con pivoteos</option></select></div>
+<div><label>Pivoteos por repetición</label><select id="pivots"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div><label>Decimales</label><select id="precision"><option>0</option><option selected>1</option><option>2</option></select></div>
+</div>
+<div class="actions"><button class="primary" id="calculate">Calcular</button></div>
+<div id="calcError" class="status hidden"></div>
+<div class="grid" style="margin-top:14px">
+<div class="metric"><small>Velocidad objetivo</small><strong id="speed">18 km/h</strong></div>
+<div class="metric"><small>Distancia por repetición</small><strong id="distance">50 m</strong></div>
+<div class="metric"><small>Volumen por serie</small><strong id="perSet">500 m</strong></div>
+<div class="metric"><small>Volumen total</small><strong id="totalVolume">1.000 m</strong></div>
+<div class="metric"><small>Trabajo efectivo</small><strong id="work">200 s</strong></div>
+<div class="metric"><small>Pausas totales</small><strong id="restTotal">300 s</strong></div>
+<div class="metric"><small>Duración estimada</small><strong id="elapsed">8 min 20 s</strong></div>
+<div class="metric"><small>Distancia por tramo si hay pivoteos</small><strong id="segment">25 m</strong></div>
+</div>
+<p class="note">La distancia es una equivalencia teórica lineal (% VIFT × tiempo). La distribución por tramos no corrige la demanda adicional de aceleraciones, frenadas y cambios de dirección. Más del 100% de VIFT es supramáximo y requiere ajustar cuidadosamente duración, pausas y volumen.</p>
+</div>
+<div class="card">
+<h2>Tabla general de distancias</h2>
+<p class="note">Se actualiza automáticamente según la VIFT ingresada arriba. Valores en metros.</p>
+<div class="tablewrap"><table id="distanceTable"></table></div>
 </div>
 </section>
-<section id="table" class="panel">
- <div class="card">
-  <h2>Tabla general de distancias</h2>
-  <div class="toolbar">
-   <div class="field"><label for="tableVift">VIFT de referencia (km/h)</label><input id="tableVift" type="number" min="1" max="40" step=".1" value="18.5"></div>
-   <div class="field"><label for="tableDecimals">Decimales</label><select id="tableDecimals"><option>0</option><option selected>1</option><option>2</option></select></div>
-   <button class="secondary" id="syncVift">Usar VIFT de calculadora</button>
-   <button class="secondary" id="exportTable">Exportar CSV</button>
-  </div>
-  <p class="note">Metros teóricos para cada combinación de duración e intensidad. Modificá la VIFT para actualizar toda la tabla.</p>
-  <div class="table-wrap"><table id="distanceTable"></table></div>
- </div>
+
+<section id="roster" class="page hidden">
+<div class="card">
+<h2>Plantel</h2>
+<div class="grid">
+<div><label>Nombre</label><input id="firstName" placeholder="Nombre"></div>
+<div><label>Apellido</label><input id="lastName" placeholder="Apellido"></div>
+<div><label>Posición (opcional)</label><select id="position"><option value="">Sin especificar</option><option>Arquera</option><option>Defensora</option><option>Volante</option><option>Delantera</option></select></div>
+</div>
+<div class="actions"><button class="primary" id="addAthlete">Agregar jugadora</button><button class="secondary" id="clearAthleteForm">Limpiar</button></div>
+<p class="note">El nombre y apellido son obligatorios. Los datos se guardan en este navegador.</p>
+</div>
+<div class="card">
+<h2>Registrar evaluación VIFT</h2>
+<div class="grid">
+<div><label>Jugadora</label><select id="evalAthlete"></select></div>
+<div><label>Fecha</label><input id="evalDate" type="date"></div>
+<div><label>VIFT (km/h)</label><input id="evalVift" type="number" min="1" step="0.1" placeholder="Ej. 18"></div>
+</div>
+<div class="actions"><button class="primary" id="addEval">Guardar evaluación</button></div>
+</div>
+<div class="card">
+<h2>Listado e historial</h2>
+<div class="tablewrap"><table><thead><tr><th>Jugadora</th><th>Posición</th><th>Última VIFT</th><th>Evaluaciones</th><th>Acciones</th></tr></thead><tbody id="rosterRows"></tbody></table></div>
+<p class="note">Al eliminar una jugadora también se eliminan sus evaluaciones.</p>
+</div>
+<div class="card hidden" id="historyCard"><h2 id="historyTitle">Historial</h2><div class="tablewrap"><table><thead><tr><th>Fecha</th><th>VIFT (km/h)</th><th></th></tr></thead><tbody id="historyRows"></tbody></table></div></div>
 </section>
-<section id="roster" class="panel">
- <div class="grid">
-  <div class="card">
-   <h2>Plantel · Registro de VIFT</h2>
-   <p class="note">Los datos se guardan en este dispositivo/navegador. Esta primera versión no sincroniza información entre celulares o computadoras.</p>
-   <div class="field"><label for="playerName">Nombre de la jugadora</label><input id="playerName" placeholder="Nombre y apellido"></div>
-   <div class="field" style="margin-top:10px"><label for="playerVift">VIFT (km/h)</label><input id="playerVift" type="number" min="1" max="40" step=".1" placeholder="Ej. 18.5"></div>
-   <button class="primary" id="addPlayer" style="margin-top:12px">Guardar jugadora</button>
-   <p class="note" id="rosterMessage" aria-live="polite"></p>
-  </div>
-  <div class="card">
-   <h2>Base de datos local</h2>
-   <div class="toolbar">
-    <button class="secondary" id="exportRoster">Exportar plantel CSV</button>
-    <button class="secondary" id="importButton">Importar CSV</button>
-    <input class="hidden" type="file" id="importFile" accept=".csv,text/csv">
-   </div>
-   <div id="playerList"><p class="empty">Todavía no hay jugadoras cargadas.</p></div>
-  </div>
- </div>
+
+<section id="backup" class="page hidden">
+<div class="card">
+<h2>Respaldo de datos</h2>
+<p>Los registros se almacenan localmente en este navegador. Para conservarlos al cambiar de dispositivo, exportá un respaldo e importalo en el otro equipo.</p>
+<div class="actions"><button class="primary" id="exportBackup">Descargar respaldo JSON</button><button class="secondary" id="exportCsv">Exportar evaluaciones CSV</button></div>
+<h3>Restaurar respaldo</h3>
+<label>Seleccionar archivo JSON exportado previamente</label><input id="importFile" type="file" accept=".json,application/json">
+<div class="actions"><button class="primary" id="importBackup">Importar respaldo</button></div>
+<div id="backupMessage" class="note" aria-live="polite"></div>
+<div class="status">Importar un respaldo reemplaza los datos actuales de este navegador. Exportá primero una copia si querés conservarlos.</div>
+</div>
 </section>
+<footer>PF Hockey · Estudiantes · Los datos permanecen en este dispositivo salvo que exportes un respaldo.</footer>
 </main>
-<footer>Herramienta de apoyo para la planificación. Validar siempre el protocolo de evaluación, la superficie, el formato de desplazamiento y la respuesta individual.</footer>
 <script>
+const KEY='pfhockey_v2_data';
+let db={athletes:[]};
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.athletes))db=x;}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll();}
 const $=id=>document.getElementById(id);
-const times=[5,6,7,10,12,15,20,30], intensities=[90,95,100,105,110,115,120];
-const num=id=>Number($(id).value);
-const fmt=(x,d=num('decimals'))=>Number(x).toFixed(d);
-function validPositive(x){return Number.isFinite(x)&&x>0}
+const fmt=(n,d=1)=>Number(n).toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function selectedAthlete(id){return db.athletes.find(a=>a.id===id)}
+function latest(a){return [...(a.evaluations||[])].sort((x,y)=>y.date.localeCompare(x.date))[0]}
+function renderSelects(){
+ const opts=db.athletes.slice().sort((a,b)=>a.name.localeCompare(b.name,'es')).map(a=>`<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('');
+ $('athleteSelect').innerHTML='<option value="">Ingresar VIFT manualmente</option>'+opts;
+ $('evalAthlete').innerHTML=opts||'<option value="">Primero agregá una jugadora</option>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderRoster(){
+ $('rosterRows').innerHTML=db.athletes.slice().sort((a,b)=>a.name.localeCompare(b.name,'es')).map(a=>{
+ const l=latest(a);return `<tr><td>${escapeHtml(a.name)}</td><td>${escapeHtml(a.position||'—')}</td><td>${l?fmt(l.vift,1)+' km/h':'—'}</td><td>${(a.evaluations||[]).length}</td><td><button class="secondary" data-history="${a.id}">Historial</button> <button class="danger" data-delete="${a.id}">Eliminar</button></td></tr>`;
+ }).join('')||'<tr><td colspan="5">Todavía no hay jugadoras cargadas.</td></tr>';
+}
+function renderAll(){renderSelects();renderRoster();renderTable();if($('athleteSelect').value){const a=selectedAthlete($('athleteSelect').value);if(a&&latest(a))$('vift').value=latest(a).vift;}}
 function calc(){
- const v=num('vift'), p=num('intensity'), t=num('duration'), reps=num('reps'), sets=num('sets'), pr=num('repRest'), ps=num('setRest'), piv=num('pivots');
- const ok=validPositive(v)&&Number.isFinite(p)&&p>=90&&p<=120&&validPositive(t)&&Number.isInteger(reps)&&reps>=1&&Number.isInteger(sets)&&sets>=1&&Number.isFinite(pr)&&pr>=0&&Number.isFinite(ps)&&ps>=0;
- if(!ok){['speed','distance','setVolume','totalVolume','workTime','repRestTotal','setRestTotal','allRest','totalTime'].forEach(id=>$(id).textContent='—');return}
- const speed=v*p/100, dist=(v/3.6)*(p/100)*t, work=t*reps*sets;
- const repPause=Math.max(0,reps-1)*pr*sets, setPause=Math.max(0,sets-1)*ps, pause=repPause+setPause, total=work+pause;
- $('speed').textContent=fmt(speed)+' km/h'; $('distance').textContent=fmt(dist)+' m';
- $('setVolume').textContent=fmt(dist*reps)+' m'; $('totalVolume').textContent=fmt(dist*reps*sets)+' m';
- $('workTime').textContent=work+' s'; $('repRestTotal').textContent=repPause+' s'; $('setRestTotal').textContent=setPause+' s'; $('allRest').textContent=pause+' s';
- $('totalTime').textContent=Math.floor(total/60)+' min '+(total%60)+' s';
- $('pivotWrap').classList.toggle('hidden',$('mode').value!=='pivot');
- $('pivotResult').classList.toggle('hidden',$('mode').value!=='pivot');
- if($('mode').value==='pivot') $('pivotResult').textContent='Distribución orientativa: '+fmt(dist/(piv+1))+' m por tramo ('+(piv+1)+' tramos). La distancia total no cambia.';
+ const v=Number($('vift').value),p=Number($('pct').value),t=Number($('duration').value),r=Number($('reps').value),s=Number($('sets').value),rr=Number($('restRep').value),rs=Number($('restSet').value),pv=Number($('pivots').value),d=Number($('precision').value);
+ const valid=[v,p,t,r,s,rr,rs,pv,d].every(Number.isFinite)&&v>0&&p>=90&&p<=120&&t>0&&r>=1&&s>=1&&Number.isInteger(r)&&Number.isInteger(s)&&rr>=0&&rs>=0;
+ $('calcError').classList.toggle('hidden',valid);if(!valid){$('calcError').textContent='Revisá los datos: VIFT positiva, repeticiones/series enteras y pausas no negativas.';return;}
+ const speed=v*p/100,dist=speed/3.6*t,work=t*r*s,repRest=Math.max(0,r-1)*rr*s,setRest=Math.max(0,s-1)*rs,totalRest=repRest+setRest,total=work+totalRest,mins=Math.floor(total/60),secs=Math.round(total%60);
+ $('speed').textContent=fmt(speed,d)+' km/h';$('distance').textContent=fmt(dist,d)+' m';$('perSet').textContent=fmt(dist*r,d)+' m';$('totalVolume').textContent=fmt(dist*r*s,d)+' m';$('work').textContent=work+' s';$('restTotal').textContent=totalRest+' s';$('elapsed').textContent=mins+' min '+secs+' s';$('segment').textContent=$('mode').value==='pivot'?fmt(dist/(pv+1),d)+' m':'—';
 }
-function drawTable(){
- const v=num('tableVift'), d=num('tableDecimals'); if(!validPositive(v)){$('distanceTable').innerHTML='<tr><td>Ingresá una VIFT válida.</td></tr>';return}
- let h='<thead><tr><th>Tiempo</th>'+intensities.map(p=>'<th>'+p+'%</th>').join('')+'</tr></thead><tbody>';
- times.forEach(t=>{h+='<tr><th>'+t+' s</th>'+intensities.map(p=>'<td>'+fmt(v/3.6*p/100*t,d)+'</td>').join('')+'</tr>'});
- $('distanceTable').innerHTML=h+'</tbody>';
+function renderTable(){
+ const v=Number($('vift').value),times=[5,6,7,10,12,15,20,30],pcts=[90,95,100,105,110,115,120];
+ $('distanceTable').innerHTML='<thead><tr><th>Tiempo</th>'+pcts.map(p=>`<th>${p}%</th>`).join('')+'</tr></thead><tbody>'+times.map(t=>'<tr><th>'+t+' s</th>'+pcts.map(p=>`<td>${Number.isFinite(v)&&v>0?fmt(v/3.6*p/100*t,1):'—'}</td>`).join('')+'</tr>').join('')+'</tbody>';
 }
-function csvDownload(filename,content){const blob=new Blob(['\ufeff'+content],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url)}
-function csvCell(v){return '"'+String(v).replaceAll('"','""')+'"'}
-function copyResults(){
- const lines=['CALCULADORA VIFT','VIFT: '+$('vift').value+' km/h','Intensidad: '+$('intensity').value+'%','Duración: '+$('duration').value+' s','Distancia por repetición: '+$('distance').textContent,'Repeticiones: '+$('reps').value,'Series: '+$('sets').value,'Volumen total: '+$('totalVolume').textContent,'Duración total: '+$('totalTime').textContent];
- navigator.clipboard?.writeText(lines.join('\n')).then(()=>alert('Resultados copiados.')).catch(()=>alert(lines.join('\n')));
-}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')}));
-['vift','intensity','duration','reps','sets','repRest','setRest','mode','pivots','decimals'].forEach(id=>$(id).addEventListener('input',calc));
-$('mode').addEventListener('change',calc);$('tableVift').addEventListener('input',drawTable);$('tableDecimals').addEventListener('change',drawTable);
-$('syncVift').addEventListener('click',()=>{$('tableVift').value=$('vift').value;drawTable()});
-$('exportTable').addEventListener('click',()=>{const v=num('tableVift'),d=num('tableDecimals');let rows=[['Tiempo (s)',...intensities.map(p=>p+'%')]];times.forEach(t=>rows.push([t,...intensities.map(p=>fmt(v/3.6*p/100*t,d))]));csvDownload('tabla_distancias_vift.csv',rows.map(r=>r.map(csvCell).join(';')).join('\n'))});
-$('copyResults').addEventListener('click',copyResults);
-let players=[];try{players=JSON.parse(localStorage.getItem('hockeyViftPlayers')||'[]')}catch(e){players=[]}
-function savePlayers(){localStorage.setItem('hockeyViftPlayers',JSON.stringify(players));renderPlayers()}
-function renderPlayers(){
- const root=$('playerList');if(!players.length){root.innerHTML='<p class="empty">Todavía no hay jugadoras cargadas.</p>';return}
- root.innerHTML=players.map((p,i)=>'<div class="player-row"><div><b>'+escapeHtml(p.name)+'</b></div><div><b>'+p.vift+' km/h</b></div><div style="display:flex;gap:5px"><button class="secondary" data-use="'+i+'">Usar</button><button class="secondary danger" data-del="'+i+'">×</button></div></div>').join('');
- root.querySelectorAll('[data-use]').forEach(b=>b.addEventListener('click',()=>{$('vift').value=players[Number(b.dataset.use)].vift;calc();document.querySelector('[data-tab="calculator"]').click()}));
- root.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{players.splice(Number(b.dataset.del),1);savePlayers()}));
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('addPlayer').addEventListener('click',()=>{const name=$('playerName').value.trim(),vift=Number($('playerVift').value);if(!name||!validPositive(vift)||vift>40){$('rosterMessage').textContent='Completá nombre y una VIFT válida.';return}players.push({name,vift});players.sort((a,b)=>a.name.localeCompare(b.name));savePlayers();$('playerName').value='';$('playerVift').value='';$('rosterMessage').textContent='Jugadora guardada en este dispositivo.'});
-$('exportRoster').addEventListener('click',()=>csvDownload('plantel_vift.csv',[['Nombre','VIFT (km/h)'],...players.map(p=>[p.name,p.vift])].map(r=>r.map(csvCell).join(';')).join('\n')));
-$('importButton').addEventListener('click',()=>$('importFile').click());
-$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const lines=(await f.text()).replace(/^\ufeff/,'').split(/\r?\n/).slice(1);let added=0;lines.forEach(line=>{const parts=line.split(/[;,]/);if(parts.length>=2){const name=parts[0].replace(/^"|"$/g,'').trim(),v=Number(parts[1].replace(/^"|"$/g,''));if(name&&validPositive(v)&&v<=40){players.push({name,vift:v});added++}}});savePlayers();$('rosterMessage').textContent='Se importaron '+added+' registros.';e.target.value=''});
-calc();drawTable();renderPlayers();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+$('calculate').onclick=calc;
+['vift','pct','duration','reps','sets','restRep','restSet','mode','pivots','precision'].forEach(id=>$(id).addEventListener('input',()=>{calc();renderTable()}));
+$('athleteSelect').onchange=()=>{const a=selectedAthlete($('athleteSelect').value);if(a&&latest(a))$('vift').value=latest(a).vift;calc();renderTable()};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));});
+$('addAthlete').onclick=()=>{const first=$('firstName').value.trim(),last=$('lastName').value.trim();if(!first||!last){alert('Completá nombre y apellido.');return;}const name=first+' '+last;if(db.athletes.some(a=>a.name.toLocaleLowerCase()===name.toLocaleLowerCase())){alert('Esa jugadora ya está cargada.');return;}db.athletes.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,position:$('position').value,evaluations:[]});$('firstName').value='';$('lastName').value='';$('position').value='';save();};
+$('clearAthleteForm').onclick=()=>{$('firstName').value='';$('lastName').value='';$('position').value='';};
+$('addEval').onclick=()=>{const a=selectedAthlete($('evalAthlete').value),date=$('evalDate').value,v=Number($('evalVift').value);if(!a||!date||!Number.isFinite(v)||v<=0){alert('Seleccioná jugadora, fecha y una VIFT válida.');return;}a.evaluations.push({date,vift:v});$('evalVift').value='';save();};
+$('rosterRows').onclick=e=>{const h=e.target.dataset.history,del=e.target.dataset.delete;if(del){const a=selectedAthlete(del);if(a&&confirm('¿Eliminar a '+a.name+' y todas sus evaluaciones?')){db.athletes=db.athletes.filter(x=>x.id!==del);$('historyCard').classList.add('hidden');save();}}if(h){const a=selectedAthlete(h);if(!a)return;$('historyCard').classList.remove('hidden');$('historyTitle').textContent='Historial · '+a.name;$('historyRows').innerHTML=(a.evaluations||[]).slice().sort((x,y)=>y.date.localeCompare(x.date)).map((ev,i)=>`<tr><td>${ev.date}</td><td>${fmt(ev.vift,1)}</td><td><button class="danger" data-evaldelete="${i}" data-athlete="${a.id}">Eliminar</button></td></tr>`).join('')||'<tr><td colspan="3">Sin evaluaciones registradas.</td></tr>';}}
+$('historyRows').onclick=e=>{const id=e.target.dataset.athlete,idx=e.target.dataset.evaldelete;if(idx===undefined)return;const a=selectedAthlete(id);if(a&&confirm('¿Eliminar esta evaluación?')){const sorted=[...a.evaluations].sort((x,y)=>y.date.localeCompare(x.date));const ev=sorted[Number(idx)];a.evaluations=a.evaluations.filter(x=>x!==ev);save();$('historyCard').classList.add('hidden');}};
+$('exportBackup').onclick=()=>download('PF_Hockey_respaldo_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({version:2,exportedAt:new Date().toISOString(),...db},null,2),'application/json');
+function download(name,data,type){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+$('exportCsv').onclick=()=>{const rows=[['Nombre','Posicion','Fecha','VIFT_kmh']];db.athletes.forEach(a=>(a.evaluations||[]).forEach(e=>rows.push([a.name,a.position||'',e.date,e.vift])));const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\n');download('PF_Hockey_evaluaciones.csv','\ufeff'+csv,'text/csv;charset=utf-8');};
+$('importBackup').onclick=async()=>{const f=$('importFile').files[0];if(!f){$('backupMessage').textContent='Seleccioná un archivo JSON.';return;}try{const data=JSON.parse(await f.text());if(!data||!Array.isArray(data.athletes)||!confirm('Esto reemplazará el plantel y evaluaciones actuales. ¿Continuar?'))return;db={athletes:data.athletes};save();$('backupMessage').textContent='Respaldo importado correctamente.';}catch(e){$('backupMessage').textContent='No se pudo leer el archivo. Verificá que sea un respaldo JSON de PF Hockey.';}};
+load();$('evalDate').value=new Date().toISOString().slice(0,10);renderAll();calc();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
-</body>
-</html>
+</body></html>

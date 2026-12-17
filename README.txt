@@ -1,20 +1,23 @@
-# PF Hockey - Calculadora VIFT
+PF HOCKEY - VERSION 2
 
-## Contenido
-- `index.html`: aplicación web.
-- `manifest.webmanifest`: configuración instalable.
-- `sw.js`: caché para uso offline después de la primera carga.
-- `icon.svg`: icono de la aplicación.
+CONTENIDO
+- Calculadora VIFT y tabla general de distancias.
+- Plantel con nombre y apellido.
+- Registro e historial de evaluaciones VIFT.
+- Selección de jugadora para cargar su VIFT en la calculadora.
+- Respaldo JSON e importación de respaldo.
+- Exportación CSV de evaluaciones.
+- PWA y caché para uso sin conexión tras la primera visita online.
 
-## Probar en computadora
-Abrí `index.html` en un navegador. La calculadora, la tabla y el registro local funcionan. Para instalarla como PWA y habilitar el service worker/offline, publicala mediante HTTPS (por ejemplo GitHub Pages o Netlify).
+PUBLICACIÓN EN GITHUB PAGES
+1. Descomprimir el ZIP.
+2. En el repositorio GitHub, subir/reemplazar los archivos directamente en la raíz.
+3. Confirmar con Commit changes.
+4. Settings > Pages: Deploy from a branch, branch main, carpeta /(root).
+5. Esperar el despliegue y actualizar la web.
 
-## Publicar gratis con GitHub Pages
-1. Iniciá sesión en GitHub y creá un repositorio nuevo, por ejemplo `pf-hockey-vift`.
-2. Subí los cuatro archivos (`index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg`) a la raíz.
-3. En el repositorio, entrá a Settings > Pages.
-4. En Build and deployment elegí Deploy from a branch, seleccioná `main` y `/root`, y guardá.
-5. GitHub te dará una URL. Abrila desde el celular y elegí “Agregar a pantalla de inicio” o “Instalar aplicación”.
+IMPORTANTE SOBRE LOS DATOS
+Los datos se guardan en localStorage del navegador y dispositivo. No se sincronizan automáticamente entre dispositivos ni navegadores. Exportar regularmente el respaldo JSON desde la pestaña Respaldo y conservarlo en un lugar seguro. La importación reemplaza los datos locales actuales.
 
-## Datos
-La primera versión guarda el plantel en el almacenamiento local del navegador. Exportá CSV periódicamente como respaldo. No sincroniza datos entre dispositivos ni incluye autenticación.
+CIENCIA Y USO
+La distancia es una equivalencia teórica calculada como (VIFT x intensidad / 3.6) x tiempo. No incorpora correcciones por cambios de dirección, aceleraciones o frenadas. La prescripción debe ajustarse al objetivo, protocolo y respuesta de las deportistas.
