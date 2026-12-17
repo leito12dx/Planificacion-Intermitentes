@@ -1,0 +1,9 @@
+{
+  "name": "PF Hockey - Calculadora VIFT",
+  "short_name": "PF Hockey",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#c8102e",
+  "description": "Calculadora de entrenamiento intermitente basada en VIFT."
+}
